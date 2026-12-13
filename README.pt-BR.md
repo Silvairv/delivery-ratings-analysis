@@ -47,8 +47,29 @@ streamlit run app.py
 |---|---|
 | `tratamento.py` | Carga, limpeza (cancelados, zeros, tipos) e criação de variáveis |
 | `app.py` | Dashboard Streamlit |
+| `app_sql.py` | Mesmo dashboard lendo do PostgreSQL |
+| `schema.sql` | Definição das tabelas (chaves, restrições, índices) |
+| `carregar_sql.py` | Carrega os dados tratados no PostgreSQL |
+| `consultas.sql` | Conferências da carga e SQL de cada gráfico |
 | `_Dados do pedido(...).xlsx` | Bases de setembro e outubro (anonimizadas) |
 | `Relatorio_Trabalho_Final.pdf` | Relatório com metodologia e conclusões |
+
+## Versão com PostgreSQL
+
+A mesma análise também roda sobre um banco relacional modelado na 3FN (4 tabelas: `clientes`, `marcas`, `lojas`, `pedidos`). O `app.py` continua lendo as planilhas; o `app_sql.py` lê do PostgreSQL e mostra os mesmos gráficos.
+
+![MER](docs/mer.png)
+![Modelo relacional](docs/modelo_relacional.png)
+
+```bash
+pip install -r requirements-sql.txt
+psql -U postgres -c "CREATE DATABASE trabalho_final;"
+export PGPASSWORD="sua_senha"   # PowerShell: $env:PGPASSWORD="sua_senha"
+python carregar_sql.py          # cria as tabelas (schema.sql) e carrega os dados
+streamlit run app_sql.py
+```
+
+O `consultas.sql` traz as conferências da carga e o SQL de cada gráfico. A conexão usa as variáveis `PGHOST`, `PGPORT`, `PGUSER` e `PGPASSWORD`.
 
 ## Roadmap
 

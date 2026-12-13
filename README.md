@@ -51,11 +51,32 @@ streamlit run app.py
 |---|---|
 | `tratamento.py` | Data loading, cleaning and feature engineering |
 | `app.py` | Streamlit dashboard (filters by month, city and brand) |
+| `app_sql.py` | Same dashboard reading from PostgreSQL |
+| `schema.sql` | Table definitions (keys, constraints, indexes) |
+| `carregar_sql.py` | Loads the cleaned data into PostgreSQL |
+| `consultas.sql` | Load checks and the SQL behind each chart |
 | `_Dados do pedido(...).xlsx` | September and October order exports (anonymized) |
 | `Relatorio_Trabalho_Final.pdf` | Report with methodology and conclusions (Portuguese) |
 | `REPORT_SUMMARY_EN.md` | English summary of the report |
 
 **Stack:** Python, pandas, NumPy, Matplotlib, Streamlit.
+
+## PostgreSQL version
+
+The same analysis can also run on a relational database modeled in 3NF (4 tables: `clientes`, `marcas`, `lojas`, `pedidos`). `app.py` still reads the spreadsheets; `app_sql.py` reads from PostgreSQL and shows the same charts.
+
+![ER model](docs/mer.png)
+![Relational model](docs/modelo_relacional.png)
+
+```bash
+pip install -r requirements-sql.txt
+psql -U postgres -c "CREATE DATABASE trabalho_final;"
+export PGPASSWORD="your_password"   # PowerShell: $env:PGPASSWORD="your_password"
+python carregar_sql.py              # creates the tables (schema.sql) and loads the data
+streamlit run app_sql.py
+```
+
+`consultas.sql` has the load checks and the SQL behind each chart. Connection settings come from `PGHOST`, `PGPORT`, `PGUSER` and `PGPASSWORD`.
 
 ## Roadmap
 

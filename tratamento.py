@@ -21,7 +21,7 @@ def criar_features(df):
     df_features = df.copy()
     df_features['mes'] = df_features['Data'].dt.month
     df_features['dia_semana'] = df_features['Data'].dt.dayofweek.map({0:'Segunda',1:'Terca',2:'Quarta',3:'Quinta',4:'Sexta',5:'Sabado',6:'Domingo'})
-    df_features['faixa_preparo'] = pd.cut(df_features['Tempo de preparo (minutos)'],bins=[0,10,20,30,40,df_features['Tempo de preparo (minutos)'].max()],labels=['0-10','11-20','21-30','31-40','41+'])
+    df_features['faixa_preparo'] = pd.cut(df_features['Tempo de preparo (minutos)'],bins=[0,10,20,30,40,np.inf],labels=['0-10','11-20','21-30','31-40','41+'])
     df_features['eh_nota_5'] = df_features['nota'] == 5
     df_features['marca'] = df_features['Nome do estabelecimento'].str.split(' - ').str[0].str.strip()
     return(df_features)

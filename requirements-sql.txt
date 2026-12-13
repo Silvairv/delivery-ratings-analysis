@@ -1,0 +1,7 @@
+streamlit
+matplotlib
+numpy
+pandas
+openpyxl
+sqlalchemy
+psycopg2-binary
